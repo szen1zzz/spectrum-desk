@@ -7,7 +7,7 @@ Supported distribution targets match Spotify Block Lyrics: Arch Linux, Manjaro, 
 ```sh
 sudo apt update
 sudo apt install python3 python3-venv pipx pulseaudio-utils ffmpeg rxvt-unicode
-pipx install ./dist/spectrum_desk-0.1.0-py3-none-any.whl
+pipx install ./spectrum_desk-0.1.0-py3-none-any.whl
 spectrum-desk
 ```
 
@@ -18,7 +18,7 @@ Download the wheel from Releases first. PipeWire must expose its PulseAudio comp
 ```sh
 sudo pacman -Syu
 sudo pacman -S --needed python python-pipx libpulse ffmpeg rxvt-unicode
-pipx install ./dist/spectrum_desk-0.1.0-py3-none-any.whl
+pipx install ./spectrum_desk-0.1.0-py3-none-any.whl
 spectrum-desk
 ```
 
