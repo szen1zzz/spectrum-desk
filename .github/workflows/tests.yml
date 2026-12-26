@@ -1,0 +1,42 @@
+name: Distribution tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  distributions:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [debian:13, 'ubuntu:24.04', 'ubuntu:26.04', 'parrotsec/core:latest', 'archlinux:base-devel', 'manjarolinux/base:latest']
+    container: ${{ matrix.image }}
+    steps:
+      - name: Install build dependencies
+        run: |
+          if command -v apt-get >/dev/null; then
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y python3 python3-venv python3-dev libdbus-1-dev libglib2.0-dev pkg-config build-essential libegl1 libopengl0 libxcb-cursor0 ca-certificates git
+          else
+            pacman -Syu --noconfirm
+            pacman -S --needed --noconfirm python python-pip dbus glib2 base-devel mesa libglvnd libxcb git
+          fi
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install and verify distribution
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 -m venv /tmp/test-env
+          /tmp/test-env/bin/pip install .
+          /tmp/test-env/bin/python -m unittest discover -s tests -v
+          /tmp/test-env/bin/spectrum-desk --version
+          /tmp/test-env/bin/python -c "import spectrum_desk.app"
+  nix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Build and test Nix package
+        run: docker run --rm -v "$PWD:/src" -w /src nixos/nix:latest nix-build --no-out-link

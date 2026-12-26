@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "spectrum-desk"
+version = "0.1.0"
+description = "Terminal playback visualizer and ten band equalizer"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Szenix"}]
+dependencies = ["numpy>=1.26", "pyzmq>=26"]
+[project.urls]
+Homepage = "https://github.com/szen1zzz/spectrum-desk"
+Issues = "https://github.com/szen1zzz/spectrum-desk/issues"
+[project.scripts]
+spectrum-desk = "spectrum_desk.app:launch"
+[tool.setuptools.packages.find]
+where = ["src"]
