@@ -2,3 +2,4 @@ include LICENSE README.md CONTRIBUTORS.md CONTRIBUTING.md SECURITY.md default.ni
 recursive-include docs *.md
 recursive-include tests *.py
 recursive-include .github *.yml
+recursive-include assets *.png *.gif

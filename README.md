@@ -7,9 +7,23 @@
 
 A terminal audio visualizer and ten band equalizer for Linux.
 
+## Demonstration
+
+![Animated application demonstration](assets/demo.gif)
+
+The animation uses a generated test signal. It demonstrates solid block bars, hiding the equalizer controls while the processing state remains active, and changing the interface color. It contains no captured audio or music.
+
 ## Features
 
 Solid block spectrum bars, ten equalizer bands, live gain adjustment, presets, a visualizer only view, and saved colors. Press V to hide controls while the equalizer continues processing. W/S select a band; A/D adjust gain; E toggles processing; C opens colors; Q restores normal routing and exits.
+
+## Screenshots
+
+| Equalizer and spectrum | Visualizer only view |
+| :---: | :---: |
+| ![Spectrum Desk with equalizer controls](assets/screenshot.png) | ![Spectrum Desk with the equalizer controls hidden](assets/visualizer-only.png) |
+
+The images use the application's terminal layout renderer with synthetic values. They demonstrate the interface rather than a hardware benchmark.
 
 ## Installation
 
